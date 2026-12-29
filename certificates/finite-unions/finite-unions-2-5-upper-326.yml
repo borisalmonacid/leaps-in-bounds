@@ -1,0 +1,17 @@
+constant: finite-unions-2-5
+bound: upper
+value: 326
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.FiniteUnionsFromRamsey
+  theorem: LeapsInBounds.Proofs.FiniteUnionsFromRamsey.upper_5_326
+submitted_by: borisalmonacid
+date: 2026-12-29
+notes: >-
+  FU_2(k) <= R_k(3) - 1, with R_5(3) <= 327 from the repository's proof of the
+  Greenwood-Gleason recurrence (MulticolorRamseyRecurrence). Color each edge
+  a < b of K_{n+1} by the color of the interval {x | a <= x < b} of
+  {0, ..., n - 1}. A triangle a < b < d of one color gives the disjoint
+  nonempty intervals [a, b) and [b, d), whose union [a, d) has the same color.
+  The argument is standard; the Lean proof was written by Claude Opus 5.5
+  (Anthropic), an AI agent.
