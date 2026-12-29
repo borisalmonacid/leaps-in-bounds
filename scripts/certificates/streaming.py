@@ -73,20 +73,35 @@ def merge_distinct(distinct: np.ndarray, new: list[np.ndarray]) -> np.ndarray:
     return sorted_distinct(merged)
 
 
+# count_distinct keeps the digests in this many parts, by their leading bits, and
+# merges new ones in once this many are waiting.
+PARTS = 256
+MERGE_DIGESTS = 1 << 24
+
+
 def count_distinct(digests: Iterator[bytes]) -> tuple[int, int]:
     """The number of 8-byte digests, and the number of distinct ones. They're
-    kept sorted and without repeats, merging new ones in now and then: 8 bytes
-    of memory per distinct digest, and about three times that at the peak of
-    a merge."""
-    distinct = np.zeros(0, dtype=np.uint64)
+    kept sorted and without repeats, merging new ones in now and then. Equal
+    digests have the same leading bits, so they're kept in parts by those, and
+    merged one part at a time: a merge only needs to copy one part, so this
+    takes 8 bytes of memory per distinct digest, and little more at its peak."""
+    parts = [np.zeros(0, dtype=np.uint64) for _ in range(PARTS)]
+    starts = np.arange(1, PARTS, dtype=np.uint64) * np.uint64(2**64 // PARTS)
+
+    def merge(new: list[np.ndarray]) -> None:
+        batch = np.concatenate(new) if new else np.zeros(0, dtype=np.uint64)
+        batch.sort()
+        for k, part in enumerate(np.split(batch, np.searchsorted(batch, starts))):
+            parts[k] = merge_distinct(parts[k], [part])
+
     new: list[np.ndarray] = []
     total = waiting = 0
     for chunk in digests:
         new.append(np.frombuffer(chunk, dtype=np.uint64))
         total += len(new[-1])
         waiting += len(new[-1])
-        if waiting >= 1 << 24:
-            distinct = merge_distinct(distinct, new)
+        if waiting >= MERGE_DIGESTS:
+            merge(new)
             new, waiting = [], 0
-    distinct = merge_distinct(distinct, new)
-    return total, len(distinct)
+    merge(new)
+    return total, sum(len(part) for part in parts)

@@ -10,6 +10,7 @@ from unittest import mock
 
 from . import graphs
 from .compiled import clique_search_program, find_clique
+from . import streaming
 
 
 def random_graph(rng: random.Random, n: int, density: float, size: int = 1, rotated: int = 0) -> list[int]:
@@ -97,6 +98,16 @@ class CliqueSearch(unittest.TestCase):
         triangle, path = [0b110, 0b101, 0b011], [0b010, 0b101, 0b010]
         self.assertTrue(find_clique(self.program, [(path, 3), (triangle, 3)]))
         self.assertFalse(find_clique(self.program, [(path, 3), (triangle, 4)]))
+
+
+class CountDistinct(unittest.TestCase):
+    def test_against_a_set(self):
+        rng = random.Random(1)
+        edges = [k << 56 for k in range(256)] + [(k << 56) - 1 for k in range(1, 257)]
+        for values in ([], [0], edges + edges[::3], [rng.getrandbits(64) >> 50 for _ in range(5000)], [rng.getrandbits(64) for _ in range(5000)] * 2):
+            chunks = [b"".join(v.to_bytes(8, "little") for v in values[i:i + 97]) for i in range(0, len(values), 97)]
+            with mock.patch.object(streaming, "MERGE_DIGESTS", 300):
+                self.assertEqual(streaming.count_distinct(iter(chunks)), (len(values), len(set(values))))
 
 
 if __name__ == "__main__":
