@@ -1,0 +1,15 @@
+constant: finite-unions-2-5
+bound: lower
+value: 161
+kind: witness
+witness:
+  format: block-coloring
+  blocks: [160]
+  data: '0112203130333122301102011032203330313022220401122014304334243144044444441044443443444401444444404413424334034102211040222203130333022301102011032213330313022110'
+submitted_by: borisalmonacid
+date: 2026-12-29
+notes: >-
+  Colors each subset of a 160-element set by the color of its size in a Schur coloring of 1, ..., 160 with
+  5 colors: Exoo's partition, the witness of the certificate schur-5-lower-160 here. Two disjoint subsets of
+  sizes a and b have a union of size a + b, so a monochromatic X, Y, X ∪ Y would give a monochromatic
+  solution of x + y = z. Certificate prepared by an AI agent (Claude Opus 5.5).

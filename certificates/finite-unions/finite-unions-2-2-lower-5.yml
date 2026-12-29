@@ -1,0 +1,15 @@
+constant: finite-unions-2-2
+bound: lower
+value: 5
+kind: witness
+witness:
+  format: block-coloring
+  blocks: [4]
+  data: '0110'
+submitted_by: borisalmonacid
+date: 2026-12-29
+notes: >-
+  Colors each subset of a 4-element set by the color of its size in the Schur coloring {1, 4}, {2, 3} of
+  1, ..., 4 (the example in certificates/README.md). A CP-SAT search over all 2-colorings of the 31 nonempty
+  subsets of a 5-element set found none without two disjoint subsets X, Y with X, Y and X ∪ Y of one color, so
+  this is likely exact, but that isn't proved here. Certificate prepared by an AI agent (Claude Opus 5.5).
