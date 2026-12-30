@@ -1,0 +1,14 @@
+constant: circle-in-equilateral-19
+bound: lower
+value: '6+4\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleMonotone
+  theorem: LeapsInBounds.CircleInTriangle.Monotone.lower19
+submitted_by: borisalmonacid
+date: 2026-12-30
+notes: >-
+  Removing disks from a packing leaves a packing in the same triangle, so
+  s(n) is nondecreasing in n. The Lean proof keeps the first 17 centers of a
+  packing of 19 and applies the sharp bound s(17) >= 6+4\sqrt{3}
+  (T17.lower). This improves Oler's bound -3+2\sqrt{3}+\sqrt{153}.
