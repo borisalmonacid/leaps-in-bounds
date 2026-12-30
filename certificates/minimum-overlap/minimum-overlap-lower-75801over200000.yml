@@ -1,0 +1,20 @@
+constant: minimum-overlap
+bound: lower
+value: '\frac{75801}{200000}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MinimumOverlapWhite
+  theorem: LeapsInBounds.Proofs.MinimumOverlapWhite.lower
+submitted_by: borisalmonacid
+date: 2026-12-30
+source: white-2022
+notes: >-
+  White's bound mu >= 0.379005 for the function form of the problem. The Lean
+  proof of White's theorem for f on [-1, 1] (an L^1 Fourier-duality argument
+  with seven integer trigonometric dual certificates and a 166-leaf dyadic
+  octree checked by the kernel) is taken from the Open Math Agents repository
+  (github.com/Volkopat/open-math-agents, Apache License 2.0, reduction credited
+  to @ivillar), with its continuity steps rewritten with fun_prop for the
+  Mathlib used here. `lower` translates an admissible h on [0, 2] to
+  f(t) = h(t + 1) and applies it. Ported by Claude Opus 5.5 (Anthropic), an
+  AI agent.
