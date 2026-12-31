@@ -1,0 +1,23 @@
+constant: moving-sofa
+bound: upper
+value: '2\sqrt{2}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MovingSofaUpper
+  theorem: LeapsInBounds.Proofs.MovingSofaUpper.upper
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+date: 2026-12-31
+source: hammersley-1968
+notes: >-
+  Hammersley's bound 2√2, formalized in Lean by an AI agent (Claude Opus 5.5) with a proof written
+  for this certificate. At time 0 every point of the sofa has 0 <= y <= 1, at time 1 it has
+  0 <= x <= 1, and at every time it has 0 <= y <= 1 or 0 <= x <= 1, since the hallway lies in the
+  union of these two strips. The set where two such affine coordinates lie in [0, 1] is a
+  parallelogram of area 1/|det| (strip_vol, from Measure.addHaar_preimage_linearMap). If the
+  sofa has turned through an angle a with cos^2 a = 1/2 at some time t, it lies in two
+  parallelograms of determinants -sin a and -cos a, of area √2 each. Otherwise, by the
+  intermediate value theorem, cos^2 of its total turn is above 1/2, and the parallelogram from
+  times 0 and 1 has area below 2. #print axioms gives only propext, Classical.choice and
+  Quot.sound.
