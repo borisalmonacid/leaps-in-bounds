@@ -5,7 +5,9 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.CircleInTriangleMonotone
   theorem: LeapsInBounds.CircleInTriangle.Monotone.lower19
-submitted_by: borisalmonacid
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
 date: 2026-12-30
 notes: >-
   Removing disks from a packing leaves a packing in the same triangle, so

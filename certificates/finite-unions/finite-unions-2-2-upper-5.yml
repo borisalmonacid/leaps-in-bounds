@@ -5,7 +5,9 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.FiniteUnionsFromRamsey
   theorem: LeapsInBounds.Proofs.FiniteUnionsFromRamsey.upper_2_5
-submitted_by: borisalmonacid
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
 date: 2026-12-29
 notes: >-
   FU_2(k) <= R_k(3) - 1, with R_2(3) <= 6 from the repository's proof of the

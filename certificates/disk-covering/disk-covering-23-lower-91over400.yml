@@ -5,7 +5,9 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.DiskCoveringWeights23
   theorem: LeapsInBounds.Proofs.DiskCoveringWeights23.lower
-submitted_by: borisalmonacid
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
 date: 2026-12-30
 notes: >-
   Weighted obstruction, a fractional form of the packing bound: 792 points of the

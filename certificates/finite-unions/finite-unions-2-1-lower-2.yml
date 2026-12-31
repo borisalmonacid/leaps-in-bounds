@@ -6,7 +6,9 @@ witness:
   format: block-coloring
   blocks: [1]
   data: '0'
-submitted_by: borisalmonacid
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
 date: 2026-12-29
 notes: >-
   A set of one element has only one nonempty subset, so it has no two disjoint nonempty subsets, whatever the

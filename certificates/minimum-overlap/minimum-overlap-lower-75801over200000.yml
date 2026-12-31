@@ -5,7 +5,9 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.MinimumOverlapWhite
   theorem: LeapsInBounds.Proofs.MinimumOverlapWhite.lower
-submitted_by: borisalmonacid
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
 date: 2026-12-30
 source: white-2022
 notes: >-
