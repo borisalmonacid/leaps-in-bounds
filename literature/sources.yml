@@ -11631,7 +11631,7 @@ seelman-2026-c1c:
   string: "P. Seelman, Degree-28 one-spike piecewise polynomial lower bound for C_1c, GitHub repository Aspect5/teorth-certificates, commit d8a4994 (2026)."
   date: "2026-12-18"
   url: "https://github.com/Aspect5/teorth-certificates/tree/d8a4994157dad6bcf79aab190815129fef6f3cca/1c-lower-one-spike"
-  notes: "A piecewise polynomial function with all of its data in cert/1c.txt: a spike of width 2^-180 and 14 polynomial pieces of degree at most 28 with integer coefficients over dyadic denominators, in the one-spike family of sagait-2026-c1c-e. Its autocorrelation is checked on all 52 lag intervals by an exact rational Bernstein verifier and a separate derivative-jump verifier (verify.sh). The certified bound is (T - 10^-39)/M^2 = 0.41037819572251545662095970544342518574364386...; the decimal here is truncated. Tao's table marks it pending independent replay."
+  notes: "A piecewise polynomial function with all of its data in cert/1c.txt: a spike of width 2^-180 and 14 polynomial pieces of degree at most 28 with integer coefficients over dyadic denominators, in the one-spike family of sagait-2026-c1c-e. Its autocorrelation is checked on all 52 lag intervals by an exact rational Bernstein verifier and a separate derivative-jump verifier (verify.sh). The certified bound is (T - 10^-39)/M^2 = 0.41037819572251545662095970544342518574364386...; the decimal here is truncated. It is later than the snapshot of Tao's table cited here; the live table lists it as pending independent replay (See2026-1c-lb)."
   added_by: borisalmonacid
 
 du-2026-c1c-lower:
