@@ -4,15 +4,27 @@ import Mathlib
 /-!
 # μ ≥ 0.379005 (White 2022) for the Erdős minimum overlap problem
 
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+Licensed under the Apache License, Version 2.0; see `IsoscelesPlane/LICENSE` (relative to
+`Proofs/`) for the licence text.
+
 White (arXiv:2201.05704, Theorem 1) proves that for measurable `f : [-1, 1] → [0, 1]` with
 integral 1 and `g = 1 - f` on `[-1, 1]`, the overlap `∫ f(t) g(x + t) dt` is at least 0.379005
-for some `x`. The Lean proof of that statement below (`OMA.White2022H1`, theorem `white`) is
-taken unchanged from the Open Math Agents repository (github.com/Volkopat/open-math-agents,
-file proofs/Erdos36.minimum_overlap.variants.lower.white_2022.R1.H1.lean, Apache License 2.0,
-reduction credited there to @ivillar). It uses an `L¹` Fourier-duality argument: Fubini
+for some `x`. The Lean proof of that statement below (`OMA.White2022`, theorem `white`) is taken
+from the Left to Solve repository github.com/lefttosolve2/open-math-agents, commit
+9116d4926a79bebe92bee0f18a42434c8e6d07d3, file
+proofs/Erdos36.minimum_overlap.variants.lower.white_2022.R1.H1.lean (Apache License 2.0; the
+proof is credited there to @ivillar). It uses an `L¹` Fourier-duality argument: Fubini
 identities for the moments and Fourier coefficients of the overlap function, two symmetry
 reductions, Bessel's inequality, Moser's variance inequality, seven integer trigonometric dual
 certificates and a 166-leaf dyadic octree, all checked by the kernel.
+
+Changes from the upstream file, to build with this repository's Lean and Mathlib:
+* the statement `H1` is defined here instead of imported from its reduction file, and the final
+  theorem is renamed `white`;
+* five continuity proofs (`hmax_cont`, `PCert_continuous`, `PsiCert_continuous`, `hmc` and
+  `hP''c`) are rewritten with `fun_prop`;
+* `set_option maxHeartbeats 1600000 in` is added before `DubQ_sound`.
 
 `lower` translates `h` on `[0, 2]` to `f(t) = h(t + 1)` on `[-1, 1]` and applies it.
 -/
