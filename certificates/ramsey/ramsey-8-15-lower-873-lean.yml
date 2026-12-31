@@ -1,0 +1,26 @@
+constant: ramsey-8-15
+bound: lower
+value: 873
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey78
+  theorem: LeapsInBounds.Proofs.Ramsey78.lower_8_15
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+date: 2026-12-31
+notes: >-
+  Lean proof of the known bound R(8, 15) >= 4 R(8, 7) - 3 = 873 (Theorem 9 of Xu, Xie, Exoo and
+  Radziszowski, Electron. J. Combin. 11 (2004), #R35). It first proves R(7, 8) >= 219 in the
+  kernel for the graph of ramsey-7-8-lower-219.g6 (Milos Tatarevic's g78.218, SHA-256
+  02652ec474721daa3af4eb741809d7b61cfa15c7eb0ff7a0cd31c26b7c9c5859), then applies Will
+  Mitchell's formalization of Theorem 9 in LeapsInBounds.Proofs.Ramsey513 with k = 8, l = 8,
+  and swaps the colors. The clique searches use Mitchell's greedy-coloring checker checkAuto4 and
+  its soundness proofs from Ramsey513.Core, unchanged; what is new is the 218-vertex rows,
+  checked against each other in the kernel (symmetric, disjoint, loopless, covering every pair),
+  and a split of the two searches (no K8 in the complement, no K7 in the graph) into 496 kernel
+  checks of at most 15,000 search steps each, planned by a C simulation of checkAuto4, so
+  that no single check needs more than about 1 GB. The
+  whole module takes about 30 minutes of CPU time to build. The proof was written by an AI
+  agent (Claude Code, Claude Opus 5.5) at Boris Almonacid's direction. Zero sorry, zero
+  native_decide.
