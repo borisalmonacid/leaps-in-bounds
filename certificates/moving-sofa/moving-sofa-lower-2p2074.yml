@@ -5,7 +5,9 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.MovingSofaHammersley
   theorem: LeapsInBounds.Proofs.MovingSofaHammersley.lower
-submitted_by: borisalmonacid
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
 date: 2026-12-31
 source: hammersley-1968
 notes: >-
