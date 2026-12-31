@@ -11620,6 +11620,13 @@ du-2026-c1d:
   notes: "upper-bound-exact/certificate/witness_c1d_N13107200.i64le.gz: a signed step function with 13,107,200 equal steps and 64-bit integer heights attaining 586826917055601825662775509996937412608/404345822422485251895828402885328699205 = 1.45129956713748154... Independently replayed by A. Canli, according to Tao's table. AI-assisted (as disclosed)."
   added_by: daniel-munro
 
+du-2026-c1c:
+  string: "G. Du, An upper bound for the Barnard-Steinerberger constant, Lean 4 formalization, Palomar Registry PALOMAR-2026-12-19-000095 v1 (2026)."
+  date: "2026-12-13"
+  url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000095&version=1"
+  notes: "Proves in Lean 4 with Mathlib that every nonnegative integrable f has some t in [0, 1] with the integral of f(x) f(x + t) at most (8215343/20000000) (integral of f)^2, so C <= 0.41076715 (github.com/math-optimization-problems/c1c-barnard-steinerberger-constant, upper-bound-lean, theorem AutocorrelationC1c.autocorrelation_upper_bound, registered at commit 22a7a324ad9254b48b0596668410f3cfcfecf8f5). It formalizes Sonny's periodized spike-background dual argument (Zenodo, 2026, doi:10.5281/zenodo.24730598, which gives 16430687/40000000). Dated by Tao's table, which first listed it on 2026-12-13, at an earlier commit (c0cc0c90) of the same repository; the registered history starts 2026-12-15. Registered by Palomar 2026-12-19 (status registered, trust level high, standard axioms only, empty definition_names). An f with integral 1 is integrable, since Lean's integral of a non-integrable function is 0, so the theorem covers every admissible f of the statement here."
+  added_by: borisalmonacid
+
 # Supremum of autoconvolutions
 tao-optimization-constants-1a:
   string: "T. Tao et al., Optimization constants in mathematics: 1a, an autocorrelation constant related to Sidon sets, GitHub (retrieved 2026-12-16)."
