@@ -263,18 +263,23 @@ lemma toProd_preserving : MeasurePreserving toProd :=
 lemma g_cont : Continuous g := by unfold g; fun_prop
 lemma h_cont : Continuous h := by unfold h; fun_prop
 
+/-- `regionBetween g h s` is open in the second coordinate (`p.2 ∈ Ioo (g p.1) (h p.1)`), so
+each of its points has `g x < y < h x`, in particular `h x - g x > 0`. (Where `g x = h x`, as at
+`x = ±(r + 1)`, the interval is empty and there are no points.) Each such point is `F (x, s)` with
+`s = (y - g x) / (h x - g x) ∈ [0, 1]`. -/
 lemma region_subset :
     toProd ⁻¹' regionBetween g h (Icc (-r - 1) (r + 1)) ⊆ sofa := by
-  rintro p ⟨hx, hy1, hy2⟩
-  simp only [toProd, MeasurableEquiv.finTwoArrow_apply] at hx hy1 hy2
+  rintro p ⟨hx, hy⟩
+  simp only [toProd, MeasurableEquiv.finTwoArrow_apply] at hx hy
+  obtain ⟨hgy, hyh⟩ : g (p 0) < p 1 ∧ p 1 < h (p 0) := hy
+  have hpos : 0 < h (p 0) - g (p 0) := by linarith
   refine ⟨(p 0, (p 1 - g (p 0)) / (h (p 0) - g (p 0))), ⟨hx, ?_, ?_⟩, ?_⟩
-  · exact div_nonneg (by simp; linarith) (by simp; linarith)
-  · rw [div_le_one (by simp; linarith)]; simp; linarith
-  · have hne : h (p 0) - g (p 0) ≠ 0 := by simp; linarith
-    ext i
+  · exact div_nonneg (by linarith) hpos.le
+  · rw [div_le_one hpos]; linarith
+  · ext i
     fin_cases i
     · simp [F]
-    · simp [F]; field_simp; ring
+    · simp [F]; field_simp [hpos.ne']; ring
 
 /-- `∫_{-1}^{1} √(1 - u²) du` split at 0. -/
 lemma integral_h : ∫ x in (-r - 1)..(r + 1), h x = 2 * r + π / 2 := by
