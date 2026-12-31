@@ -1,0 +1,23 @@
+constant: ramsey-8-14
+bound: lower
+value: 835
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey814
+  theorem: LeapsInBounds.Proofs.Ramsey814.lower
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+date: 2026-12-31
+source: liu-2026-ramsey-records-8-14-835
+notes: >-
+  Lean proof of R(8, 14) >= 835, the bound of J. A. Liu's graph K8_K14_n834 (ramsey_records), which had no
+  certificate here. It uses Liu's heptagon gluing, the heptagon pattern of B. Jang's gluing theorems: copies of a
+  graph G at positions 1, 2, 5, 6 of a 7-cycle and copies of a clique C of G at 0, 3, 4, two vertices joined when
+  their positions are neighbours and their points are equal, or their positions are not neighbours and their points
+  are joined in G. LeapsInBounds.Proofs.RamseyHept (new here) is an independent proof that if G has no K_(k+1)
+  (k >= 3) and no independent (a+1)-set, the glued graph has no K_(k+2) and no independent (2a+2)-set. For
+  independent sets it counts, for each point, the positions where it appears, with two families of position
+  patterns checked by decide. Here G is the (7,7;204)-graph of the Lean proof LeapsInBounds.Proofs.Ramsey77 and
+  C = {0, 2, 10, 12, 44, 181}, so the glued graph has 4 * 204 + 3 * 6 = 834 vertices. The proof was written by an
+  AI agent (Claude Code, Claude Opus 5.5) at Boris Almonacid's direction. Zero sorry, zero native_decide.
