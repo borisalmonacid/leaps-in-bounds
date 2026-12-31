@@ -1,0 +1,24 @@
+constant: ramsey-9-15
+bound: lower
+value: 1125
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey88
+  theorem: LeapsInBounds.Proofs.Ramsey88.lower_9_15
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+date: 2026-12-31
+notes: >-
+  Lean proof of R(9, 15) >= 1125, equal to the attested ramsey-9-15-lower-1125, so the bound
+  becomes verified. It first proves R(8, 8) >= 282 in the kernel for the graph of ramsey-8-8-lower-282.g6
+  (the Paley graph P(281), SHA-256 4ab78933e6b619ba7bab6f1d6f1b9c740492a2322bfb2445a168a02d48fc978d), then applies Will Mitchell's formalization of Theorem 9 of Xu, Xie,
+  Exoo and Radziszowski (Electron. J. Combin. 11 (2004), #R35) in LeapsInBounds.Proofs.Ramsey513
+  with k = 8, l = 9, giving R(15, 9) >= 4 * 282 - 3 = 1125, and swaps the colors. The graph is circulant, so translations are automorphisms and a
+  monochromatic clique can be moved to one containing vertex 0 (LeapsInBounds.Proofs.RamseyCirc,
+  new here): it is enough that the 140 neighbors of 0 have no K7 and the 140 non-neighbors have
+  no independent set of size 7. Those two searches use Mitchell's greedy-coloring checker
+  checkAuto4 and its soundness proofs from Ramsey513.Core, unchanged, split into kernel checks of
+  at most 15,000 search steps each, planned by a C simulation of checkAuto4; the module builds in
+  a few minutes. The proof was written by an AI agent (Claude Code, Claude Opus 5.5) at Boris
+  Almonacid's direction. Zero sorry, zero native_decide.
